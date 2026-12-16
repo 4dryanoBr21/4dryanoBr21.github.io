@@ -1,0 +1,336 @@
+/* =========================================================
+   AJC — Portfólio | Tema escuro sobre Bootstrap 5.3
+   Regra de cores 50 / 30 / 20
+   50% Preto  → fundos (#0A0A0C, #121216)
+   30% Azul   → superfícies, bordas, badges, ativos (#0A2540, #0066FF)
+   20% Branco → texto, ícones, botões, CTAs (#F8FAFC, #CBD5E1)
+   ========================================================= */
+
+:root,
+[data-bs-theme="dark"] {
+  /* Paleta */
+  --ajc-black: #0A0A0C;
+  --ajc-black-2: #121216;
+  --ajc-blue: #0066FF;
+  --ajc-navy: #0A2540;
+  --ajc-white: #F8FAFC;
+  --ajc-gray: #CBD5E1;
+
+  /* Sobrescritas do Bootstrap */
+  --bs-body-bg: var(--ajc-black);
+  --bs-body-bg-rgb: 10, 10, 12;
+  --bs-body-color: var(--ajc-white);
+  --bs-body-color-rgb: 248, 250, 252;
+  --bs-secondary-color: var(--ajc-gray);
+  --bs-emphasis-color: var(--ajc-white);
+  --bs-heading-color: var(--ajc-white);
+  --bs-primary: var(--ajc-blue);
+  --bs-primary-rgb: 0, 102, 255;
+  --bs-link-color: var(--ajc-gray);
+  --bs-link-color-rgb: 203, 213, 225;
+  --bs-link-hover-color: var(--ajc-white);
+  --bs-link-hover-color-rgb: 248, 250, 252;
+  --bs-border-color: rgba(0, 102, 255, 0.22);
+  --bs-border-color-translucent: rgba(0, 102, 255, 0.22);
+  --bs-tertiary-bg: var(--ajc-black-2);
+  --bs-secondary-bg: var(--ajc-navy);
+  --bs-border-radius: 0.75rem;
+  --bs-border-radius-lg: 1rem;
+  --bs-body-font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bs-focus-ring-color: rgba(0, 102, 255, 0.45);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+
+body {
+  background-color: var(--ajc-black);
+  color: var(--ajc-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Montserrat", sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.text-soft { color: var(--ajc-gray) !important; }
+.text-accent { color: var(--ajc-blue); }
+.eyebrow {
+  color: var(--ajc-blue);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+hr { border-color: rgba(0, 102, 255, 0.35); opacity: 1; }
+
+/* ---------- Navbar ---------- */
+.navbar-ajc {
+  background: rgba(10, 10, 12, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 102, 255, 0.18);
+}
+.navbar-ajc .nav-link { color: var(--ajc-gray); font-weight: 500; }
+.navbar-ajc .nav-link:hover,
+.navbar-ajc .nav-link:focus { color: var(--ajc-white); }
+/* Logo AVFX (PNG branco com fundo transparente em img/logo-avfx.png) */
+.brand-logo { height: 1.9rem; width: auto; display: block; }
+.footer-logo { height: 1.4rem; width: auto; opacity: 0.85; }
+
+/* ---------- Botões (20% branco) ---------- */
+.btn-primary {
+  --bs-btn-bg: var(--ajc-white);
+  --bs-btn-color: var(--ajc-black);
+  --bs-btn-border-color: var(--ajc-white);
+  --bs-btn-hover-bg: var(--ajc-blue);
+  --bs-btn-hover-color: var(--ajc-white);
+  --bs-btn-hover-border-color: var(--ajc-blue);
+  --bs-btn-active-bg: #0052cc;
+  --bs-btn-active-color: var(--ajc-white);
+  --bs-btn-active-border-color: #0052cc;
+  --bs-btn-focus-shadow-rgb: 0, 102, 255;
+  font-weight: 600;
+}
+.btn-outline-light {
+  --bs-btn-color: var(--ajc-white);
+  --bs-btn-border-color: rgba(248, 250, 252, 0.35);
+  --bs-btn-hover-bg: var(--ajc-navy);
+  --bs-btn-hover-color: var(--ajc-white);
+  --bs-btn-hover-border-color: var(--ajc-blue);
+  --bs-btn-active-bg: var(--ajc-navy);
+  --bs-btn-active-border-color: var(--ajc-blue);
+  font-weight: 500;
+}
+
+/* ---------- Hero ---------- */
+/* Hero curto: os trabalhos aparecem logo na primeira rolagem */
+.hero {
+  padding: 8rem 0 3rem;
+  background:
+    radial-gradient(60rem 30rem at 85% 10%, rgba(0, 102, 255, 0.16), transparent 60%),
+    radial-gradient(40rem 25rem at 0% 100%, rgba(10, 37, 64, 0.55), transparent 60%),
+    var(--ajc-black);
+}
+.hero h1 { line-height: 1.05; }
+.hero { position: relative; overflow: hidden; }
+.hero > .container { position: relative; z-index: 1; }
+
+/* Foto no fundo: à direita, se dissolvendo no preto (sutil, mas presente) */
+.hero-foto {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(58%, 820px);
+  background: url("img/adriano.jpg") 40% 30% / cover no-repeat;
+  opacity: 0.5;
+  filter: grayscale(1) contrast(1.08);
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(ellipse 65% 85% at 55% 40%, #000 35%, transparent 78%);
+          mask-image: radial-gradient(ellipse 65% 85% at 55% 40%, #000 35%, transparent 78%);
+  pointer-events: none;
+}
+/* Telas menores: a foto fica atrás do texto, mais apagada */
+@media (max-width: 991.98px) {
+  .hero-foto { width: 100%; opacity: 0.22; background-position: 35% 20%; }
+}
+.clientes { border-top: 1px solid rgba(0, 102, 255, 0.22); }
+.clientes-lista {
+  color: var(--ajc-gray);
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+.clientes-lista .sep { color: var(--ajc-blue); margin: 0 0.35rem; }
+
+.social-links a {
+  color: var(--ajc-gray);
+  font-size: 1.35rem;
+  transition: color 0.2s, transform 0.2s;
+}
+.social-links a:hover { color: var(--ajc-white); transform: translateY(-2px); }
+
+/* ---------- Badges (30% azul) ---------- */
+.badge-ajc,
+.badge-tool {
+  background: var(--ajc-navy);
+  border: 1px solid rgba(0, 102, 255, 0.45);
+  color: var(--ajc-gray);
+  font-weight: 500;
+}
+.badge-ajc { padding: 0.5rem 0.8rem; font-size: 0.8rem; }
+.badge-tool { padding: 0.4rem 0.65rem; }
+.badge-tipo {
+  background: var(--ajc-blue);
+  color: var(--ajc-white);
+  font-weight: 600;
+}
+
+/* ---------- Seções (50% preto) ---------- */
+.section { padding: 5.5rem 0; background: var(--ajc-black); }
+.section-alt { background: var(--ajc-black-2); }
+
+/* ---------- Nav pills (filtro) ---------- */
+.nav-pills {
+  --bs-nav-pills-link-active-bg: var(--ajc-blue);
+  --bs-nav-pills-link-active-color: var(--ajc-white);
+}
+.nav-pills .nav-link {
+  color: var(--ajc-gray);
+  border: 1px solid rgba(0, 102, 255, 0.3);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.nav-pills .nav-link:hover { color: var(--ajc-white); background: var(--ajc-navy); }
+.nav-pills .nav-link.active { border-color: var(--ajc-blue); }
+
+/* ---------- Cards (30% azul) ---------- */
+.card {
+  --bs-card-bg: var(--ajc-navy);
+  --bs-card-border-color: rgba(0, 102, 255, 0.25);
+  --bs-card-color: var(--ajc-white);
+  --bs-card-cap-bg: transparent;
+}
+
+.project-card {
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.project-card:hover,
+.project-card:focus-visible {
+  transform: translateY(-6px);
+  border-color: var(--ajc-blue);
+  box-shadow: 0 18px 40px -18px rgba(0, 102, 255, 0.55);
+  outline: none;
+}
+.project-card .thumb { background: var(--ajc-black-2); overflow: hidden; }
+.project-card .thumb img { transition: transform 0.4s ease; }
+.project-card:hover .thumb img { transform: scale(1.05); }
+
+/* Capa gerada quando não há imagem (Reels/TikTok sem capa) */
+.thumb-placeholder {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(0, 102, 255, 0.45), transparent 55%),
+    linear-gradient(135deg, var(--ajc-navy), var(--ajc-black));
+  color: var(--ajc-white);
+  font-size: 3rem;
+}
+.thumb-placeholder .conta {
+  align-self: end;
+  margin-bottom: 0.9rem;
+  position: relative;
+  z-index: 1;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ajc-gray);
+  text-align: center;
+}
+/* Instagram: brilho em degradê azul por trás do ícone */
+.thumb-placeholder.vertical {
+  background:
+    radial-gradient(circle at 50% 35%, rgba(0, 102, 255, 0.55), transparent 50%),
+    repeating-linear-gradient(90deg, transparent 0 34%, rgba(248, 250, 252, 0.04) 34% 66%, transparent 66% 100%),
+    linear-gradient(135deg, var(--ajc-navy), var(--ajc-black));
+}
+
+/* Ícone sobreposto: play (modal) ou link externo */
+.thumb-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(to top, rgba(10, 10, 12, 0.75), rgba(10, 10, 12, 0.05) 60%);
+  pointer-events: none;
+}
+.thumb-overlay .icone {
+  width: 3.5rem;
+  height: 3.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(248, 250, 252, 0.92);
+  color: var(--ajc-black);
+  font-size: 1.5rem;
+  transition: transform 0.25s, background-color 0.25s, color 0.25s;
+}
+.project-card:hover .thumb-overlay .icone { transform: scale(1.1); background: var(--ajc-blue); color: var(--ajc-white); }
+
+.thumb-tag {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+}
+.thumb-externo {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  background: rgba(10, 10, 12, 0.8);
+  color: var(--ajc-white);
+  border: 1px solid rgba(248, 250, 252, 0.3);
+  font-weight: 500;
+}
+
+.project-card .card-title { font-size: 1.05rem; font-weight: 600; }
+
+/* Cards verticais (Reels / TikTok / Shorts): capa 9:16 à esquerda + texto à direita,
+   ocupando a mesma coluna dos cards 16:9 para manter o alinhamento do grid */
+.ratio-9x16 { --bs-aspect-ratio: calc(16 / 9 * 100%); }
+.project-card-vertical .thumb { width: 47%; align-self: flex-start; }
+.project-card-vertical .card-body { justify-content: center; min-width: 0; }
+.project-meta { color: var(--ajc-gray); font-size: 0.85rem; }
+
+/* Animação de entrada ao filtrar */
+.projeto-col { animation: surgir 0.35s ease both; }
+@keyframes surgir {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Serviços ---------- */
+.service-card { transition: border-color 0.25s; }
+.service-card:hover { border-color: var(--ajc-blue); }
+
+.cta {
+  background:
+    radial-gradient(40rem 15rem at 50% 0%, rgba(0, 102, 255, 0.35), transparent 70%),
+    var(--ajc-navy);
+  border-color: rgba(0, 102, 255, 0.45);
+}
+
+/* ---------- Modal ---------- */
+.modal-content {
+  --bs-modal-bg: var(--ajc-navy);
+  --bs-modal-border-color: var(--ajc-blue);
+  --bs-modal-header-border-color: rgba(0, 102, 255, 0.3);
+  --bs-modal-footer-border-color: rgba(0, 102, 255, 0.3);
+  overflow: hidden;
+}
+/* Modal estreito para vídeos verticais (Reels / TikTok / Shorts) */
+.modal-vertical { max-width: 440px; }
+.player-vertical {
+  width: 100%;
+  height: min(78vh, 760px);
+  background: #000;
+}
+.player-vertical iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+.modal-backdrop { --bs-backdrop-bg: #000; --bs-backdrop-opacity: 0.85; }
+
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--ajc-black);
+  border-top: 1px solid rgba(0, 102, 255, 0.2);
+}

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AVFX | Editor de Vídeo &amp; Criador CGI/VFX</title>
+  <meta name="description" content="Portfólio AVFX: edição de vídeo focada em retenção, Reels/Shorts, vídeos longos para YouTube, motion graphics e CGI/VFX.">
+  <meta name="theme-color" content="#0A0A0C">
+
+  <!-- Open Graph (prévia ao compartilhar o link) -->
+  <meta property="og:title" content="AVFX | Editor de Vídeo & Criador CGI/VFX">
+  <meta property="og:description" content="Edição focada em retenção, cortes dinâmicos, Reels/Shorts, vídeos longos, motion graphics e CGI/VFX.">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon inline (evita 404 no GitHub Pages) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A2540'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='800' font-size='19' fill='%23F8FAFC'%3EAVFX%3C/text%3E%3C/svg%3E">
+
+  <!-- Google Fonts: Montserrat (fonte principal do site) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 + Bootstrap Icons (CDN oficial) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Estilo próprio (caminho relativo: funciona em usuario.github.io/repositorio/) -->
+  <link href="style.css" rel="stylesheet">
+</head>
+<body id="topo">
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar navbar-expand-lg fixed-top navbar-ajc" aria-label="Navegação principal">
+    <div class="container">
+      <a class="navbar-brand" href="#topo" aria-label="AVFX — voltar ao início">
+        <img src="img/logo-avfx.png" alt="AVFX" class="brand-logo" width="758" height="246">
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#portfolio">Trabalhos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#servicos">Serviços</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-primary btn-sm px-3" data-contato="whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-whatsapp me-1" aria-hidden="true"></i>Orçamento
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <header class="hero d-flex align-items-center">
+      <!-- Foto de fundo (decorativa) — img/adriano.jpg -->
+      <div class="hero-foto" aria-hidden="true"></div>
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8">
+            <span class="badge badge-ajc mb-3"><i class="bi bi-circle-fill text-success me-1 small" aria-hidden="true"></i> Disponível para novos projetos</span>
+            <h1 class="display-4 fw-bold mb-3">Editor de Vídeo <span class="text-accent">&amp;</span> Criador CGI/VFX</h1>
+            <p class="lead text-soft mb-4">
+              Cortes dinâmicos com foco em <strong>retenção</strong> para YouTube, Reels, Shorts e TikTok,
+              com CGI e VFX quando a ideia pede mais.
+            </p>
+
+            <!-- Botões de contato e redes (links em CONTATOS no script.js; vazios somem sozinhos) -->
+            <div class="d-flex flex-wrap gap-2">
+              <a class="btn btn-primary btn-lg" data-contato="whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>WhatsApp
+              </a>
+              <a class="btn btn-outline-light btn-lg" data-contato="telegram" href="#" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-telegram me-2" aria-hidden="true"></i>Telegram
+              </a>
+              <a class="btn btn-outline-light btn-lg" data-contato="email" href="#">
+                <i class="bi bi-envelope me-2" aria-hidden="true"></i>E-mail
+              </a>
+              <a class="btn btn-outline-light btn-lg" data-contato="instagram" href="#" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-instagram me-2" aria-hidden="true"></i>Instagram
+              </a>
+              <a class="btn btn-outline-light btn-lg" data-contato="youtube" href="#" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-youtube me-2" aria-hidden="true"></i>YouTube
+              </a>
+              <a class="btn btn-outline-light btn-lg" data-contato="tiktok" href="#" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-tiktok me-2" aria-hidden="true"></i>TikTok
+              </a>
+              <a class="btn btn-outline-light btn-lg" data-contato="linkedin" href="#" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-linkedin me-2" aria-hidden="true"></i>LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prova social: canais e marcas atendidos (gerado a partir de PROJETOS no script.js) -->
+        <div class="clientes mt-5 pt-4">
+          <p class="eyebrow mb-2">Já editei para</p>
+          <p class="mb-0 clientes-lista" id="lista-clientes"></p>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================== PORTFÓLIO ===================== -->
+    <section id="portfolio" class="section section-alt">
+      <div class="container">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+          <div>
+            <h2 class="fw-bold mb-0">Trabalhos</h2>
+          </div>
+
+          <!-- Filtro por categoria (Bootstrap nav-pills) -->
+          <ul class="nav nav-pills gap-2 flex-wrap" id="filtros" role="tablist" aria-label="Filtrar projetos">
+            <li class="nav-item" role="presentation"><button class="nav-link active" type="button" data-filtro="todos" aria-pressed="true">Todos</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" type="button" data-filtro="youtube" aria-pressed="false">YouTube (Longos)</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" type="button" data-filtro="shorts" aria-pressed="false">Shorts / Reels / TikTok</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" type="button" data-filtro="motion" aria-pressed="false">Motion &amp; VFX</button></li>
+          </ul>
+        </div>
+
+        <!-- Grid preenchido pelo script.js (horizontais 16:9 primeiro, depois verticais 9:16) -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="grid-projetos" aria-live="polite"></div>
+        <p class="text-soft text-center mt-4 d-none" id="sem-projetos">Nenhum projeto nesta categoria ainda.</p>
+      </div>
+    </section>
+
+    <!-- ===================== SERVIÇOS (curto: título + 1 linha) ===================== -->
+    <section id="servicos" class="section">
+      <div class="container">
+        <h2 class="fw-bold mb-4">Serviços</h2>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+          <div class="col">
+            <div class="card service-card h-100 p-3">
+              <h3 class="h6 mb-1"><i class="bi bi-graph-up-arrow me-2" aria-hidden="true"></i>Edição para retenção</h3>
+              <p class="text-soft small mb-0">Ganchos, ritmo, B-roll e sound design.</p>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card service-card h-100 p-3">
+              <h3 class="h6 mb-1"><i class="bi bi-broadcast me-2" aria-hidden="true"></i>Cortes de lives</h3>
+              <p class="text-soft small mb-0">Lives e podcasts viram cortes verticais.</p>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card service-card h-100 p-3">
+              <h3 class="h6 mb-1"><i class="bi bi-bezier2 me-2" aria-hidden="true"></i>Motion &amp; VFX</h3>
+              <p class="text-soft small mb-0">Títulos animados, CGI e composição.</p>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card service-card h-100 p-3">
+              <h3 class="h6 mb-1"><i class="bi bi-badge-cc me-2" aria-hidden="true"></i>Legendas dinâmicas</h3>
+              <p class="text-soft small mb-0">Transcrição automática com revisão.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTATO ===================== -->
+    <section id="contato" class="section section-alt">
+      <div class="container">
+        <div class="cta card p-4 p-lg-5 text-center">
+          <h2 class="h3 fw-bold">Bora tirar seu próximo vídeo do papel?</h2>
+          <p class="text-soft mb-4">Me mande a ideia, o formato e o prazo.</p>
+          <div class="d-flex flex-wrap justify-content-center gap-2">
+            <a class="btn btn-primary btn-lg" data-contato="whatsapp" href="#" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp me-2" aria-hidden="true"></i>Chamar no WhatsApp</a>
+            <a class="btn btn-outline-light btn-lg" data-contato="email" href="#"><i class="bi bi-envelope me-2" aria-hidden="true"></i>Enviar e-mail</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <div class="d-flex align-items-center gap-3">
+        <img src="img/logo-avfx.png" alt="AVFX" class="footer-logo" width="758" height="246" loading="lazy">
+        <p class="mb-0 small text-soft">&copy; <span id="ano"></span> AVFX. Todos os direitos reservados.</p>
+      </div>
+      <div class="d-flex align-items-center gap-3 social-links">
+        <a data-contato="youtube" href="#" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+        <a data-contato="instagram" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        <a data-contato="tiktok" href="#" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+        <a data-contato="linkedin" href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        <a href="#topo" class="btn btn-sm btn-outline-light ms-2" aria-label="Voltar ao topo"><i class="bi bi-arrow-up"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== MODAL DO PLAYER (YouTube / Instagram / TikTok) ===================== -->
+  <div class="modal fade" id="modalVideo" tabindex="-1" aria-labelledby="modalVideoTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered" id="modalVideoDialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="modalVideoTitulo">Vídeo</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body p-0">
+          <!-- O script troca a classe entre "ratio ratio-16x9" (horizontal) e "player-vertical" (Reels/TikTok/Shorts) -->
+          <div class="ratio ratio-16x9" id="playerWrap">
+            <iframe id="playerVideo" src="about:blank" title="Player de vídeo"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+        </div>
+        <div class="modal-footer justify-content-between">
+          <small class="text-soft" id="modalVideoInfo"></small>
+          <a class="btn btn-sm btn-outline-light" id="modalVideoLink" href="#" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i><span id="modalVideoLinkTexto">Abrir no YouTube</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS Bundle (inclui Popper) + script próprio -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+</body>
+</html>
