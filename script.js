@@ -264,11 +264,57 @@ function abrirProjeto(p) {
   bootstrap.Modal.getOrCreateInstance(document.getElementById("modalVideo")).show();
 }
 
+/* Fumaça azul: uma nuvem sobre cada divisão entre seções, alternando os lados,
+   mais uma menor do lado oposto. Recalcula quando a altura da página muda. */
+function posicionarFumaca() {
+  const camada = document.getElementById("fumaca");
+  if (!camada) return;
+  const divisoes = ["#portfolio", "#servicos", "#contato", "footer"]
+    .map((sel) => document.querySelector(sel))
+    .filter(Boolean)
+    .map((el) => el.getBoundingClientRect().top + window.scrollY);
+  const largura = document.documentElement.clientWidth;
+  const mobile = largura < 768;
+
+  // [y do centro, lado (0 = esquerda, 1 = direita), escala, opacidade]
+  const nuvens = [[document.querySelector(".hero").offsetHeight * 0.15, 1, 0.8, 0.6]];
+  divisoes.forEach((y, i) => {
+    const lado = i % 2;
+    nuvens.push([y, lado, 1, 1]);                // principal, sobre a divisão
+    nuvens.push([y + 80, 1 - lado, 0.6, 0.6]);   // menor, do outro lado
+  });
+
+  camada.innerHTML = "";
+  nuvens.forEach(([y, lado, escala, opacidade], i) => {
+    const w = (mobile ? largura * 1.3 : Math.max(620, largura * 0.55)) * escala;
+    const h = (mobile ? 380 : 560) * escala;
+    const n = document.createElement("div");
+    n.className = "fumaca-nuvem";
+    Object.assign(n.style, {
+      width: `${w}px`,
+      height: `${h}px`,
+      top: `${y - h / 2}px`,
+      left: lado ? `${largura - w * 0.7}px` : `${-w * 0.3}px`,
+      opacity: opacidade,
+      backgroundPosition: `${i * 173}px ${i * 97}px`, // cada nuvem com um desenho diferente
+      animationDelay: `${-i * 9}s`,
+    });
+    camada.appendChild(n);
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   aplicarContatos();
+  // Fumaça: posiciona agora e sempre que o layout mudar (filtros, imagens, redimensionar)
+  let fumacaTimer;
+  const agendarFumaca = () => { clearTimeout(fumacaTimer); fumacaTimer = setTimeout(posicionarFumaca, 120); };
+  new ResizeObserver(agendarFumaca).observe(document.querySelector("main"));
+  window.addEventListener("resize", agendarFumaca);
+  window.addEventListener("load", posicionarFumaca);
   listarClientes();
   renderizar();
   document.getElementById("ano").textContent = new Date().getFullYear();
+  posicionarFumaca();
 
   // Filtro pelas abas
   const filtros = document.getElementById("filtros");
