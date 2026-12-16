@@ -157,14 +157,12 @@ hr { border-color: rgba(0, 102, 255, 0.35); opacity: 1; }
 .social-links a:hover { color: var(--ajc-white); transform: translateY(-2px); }
 
 /* ---------- Badges (30% azul) ---------- */
-.badge-ajc,
 .badge-tool {
   background: var(--ajc-navy);
   border: 1px solid rgba(0, 102, 255, 0.45);
   color: var(--ajc-gray);
   font-weight: 500;
 }
-.badge-ajc { padding: 0.5rem 0.8rem; font-size: 0.8rem; }
 .badge-tool { padding: 0.4rem 0.65rem; }
 .badge-tipo {
   background: var(--ajc-blue);
@@ -175,6 +173,60 @@ hr { border-color: rgba(0, 102, 255, 0.35); opacity: 1; }
 /* ---------- Seções (50% preto) ---------- */
 .section { padding: 5.5rem 0; background: var(--ajc-black); }
 .section-alt { background: var(--ajc-black-2); }
+
+/* ---------- Fumaça azul (sutil e distribuída) ----------
+   Textura em img/fumaca.svg (#0066FF). Cada seção mostra a fumaça só em
+   alguns pontos (máscaras), atrás do conteúdo, com deriva bem lenta. */
+.hero,
+.section { position: relative; isolation: isolate; }
+.section > .container { position: relative; z-index: 1; }
+
+.hero::after,
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("img/fumaca.svg") 0 0 / 900px 900px repeat;
+  opacity: 0.65;
+  mix-blend-mode: screen;
+  animation: fumaca-deriva 80s ease-in-out infinite alternate;
+}
+.hero::after {
+  background-position: 150px -120px;
+  -webkit-mask-image: radial-gradient(ellipse 40% 55% at 8% 90%, #000, transparent 70%),
+                      radial-gradient(ellipse 30% 40% at 70% 5%, rgba(0,0,0,.7), transparent 70%);
+          mask-image: radial-gradient(ellipse 40% 55% at 8% 90%, #000, transparent 70%),
+                      radial-gradient(ellipse 30% 40% at 70% 5%, rgba(0,0,0,.7), transparent 70%);
+}
+#portfolio::before {
+  background-position: -300px 80px;
+  -webkit-mask-image: radial-gradient(ellipse 35% 30% at 100% 4%, #000, transparent 70%),
+                      radial-gradient(ellipse 30% 35% at 0% 60%, #000, transparent 70%),
+                      radial-gradient(ellipse 35% 25% at 85% 100%, rgba(0,0,0,.8), transparent 70%);
+          mask-image: radial-gradient(ellipse 35% 30% at 100% 4%, #000, transparent 70%),
+                      radial-gradient(ellipse 30% 35% at 0% 60%, #000, transparent 70%),
+                      radial-gradient(ellipse 35% 25% at 85% 100%, rgba(0,0,0,.8), transparent 70%);
+}
+#servicos::before {
+  background-position: 420px -260px;
+  -webkit-mask-image: radial-gradient(ellipse 45% 70% at 92% 40%, #000, transparent 70%);
+          mask-image: radial-gradient(ellipse 45% 70% at 92% 40%, #000, transparent 70%);
+}
+#contato::before {
+  background-position: -120px 340px;
+  -webkit-mask-image: radial-gradient(ellipse 40% 60% at 5% 20%, #000, transparent 70%),
+                      radial-gradient(ellipse 40% 60% at 95% 85%, #000, transparent 70%);
+          mask-image: radial-gradient(ellipse 40% 60% at 5% 20%, #000, transparent 70%),
+                      radial-gradient(ellipse 40% 60% at 95% 85%, #000, transparent 70%);
+}
+@keyframes fumaca-deriva {
+  to { background-position: 600px 120px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero::after, .section::before { animation: none; }
+}
 
 /* ---------- Nav pills (filtro) ---------- */
 .nav-pills {
