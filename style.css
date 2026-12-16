@@ -189,9 +189,12 @@ body { position: relative; }
 }
 .fumaca-nuvem {
   position: absolute;
-  background: url("img/fumaca.svg") 0 0 / 900px 900px repeat;
-  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 25%, transparent 72%);
-          mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 25%, transparent 72%);
+  background: url("img/fumaca.svg?v=4") 0 0 / 1100px 1100px repeat;
+  /* esmaecimento em curva suave até zerar exatamente na borda da nuvem */
+  -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0,0,0,.85) 25%, rgba(0,0,0,.5) 50%,
+                                      rgba(0,0,0,.2) 72%, rgba(0,0,0,.05) 88%, transparent 100%);
+          mask-image: radial-gradient(closest-side, #000 0%, rgba(0,0,0,.85) 25%, rgba(0,0,0,.5) 50%,
+                                      rgba(0,0,0,.2) 72%, rgba(0,0,0,.05) 88%, transparent 100%);
   animation: fumaca-deriva 80s ease-in-out infinite alternate;
 }
 @keyframes fumaca-deriva {
