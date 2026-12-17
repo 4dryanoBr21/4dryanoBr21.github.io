@@ -427,6 +427,16 @@ body { position: relative; }
   filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.75)) drop-shadow(0 0 18px rgba(0, 102, 255, 0.45));
 }
 .plano-preco span { font-size: 1em; }
+.plano-unidade {
+  margin: 0.5rem 0 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94A3B8;
+}
+.planos-nota { color: var(--ajc-gray); font-size: 0.95rem; }
+.planos-nota a { color: var(--ajc-white); text-underline-offset: 3px; }
+.planos-nota a:hover { color: var(--ajc-blue); }
 
 .plano-divisor {
   width: 80%;
