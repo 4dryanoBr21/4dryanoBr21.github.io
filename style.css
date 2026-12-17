@@ -409,15 +409,24 @@ body { position: relative; }
   text-transform: uppercase;
   margin-bottom: 0.25rem;
 }
+/* Preço em destaque: fonte condensada (Oswald) com cromado em faixas,
+   contorno escuro e brilho azul por baixo, como nas artes de referência */
 .plano-preco {
-  font-size: clamp(2.6rem, 3.6vw, 3.3rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  margin-bottom: 0;
+  font-family: "Oswald", "Montserrat", sans-serif;
+  font-size: clamp(3.8rem, 5.4vw, 4.9rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.005em;
+  margin: 0.15rem 0 0;
   white-space: nowrap;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 30%, #9AA4B5 47%, #4B5566 53%,
+                                      #B8C2D1 64%, #FFFFFF 82%, #CBD5E1 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-stroke: 1px rgba(10, 10, 12, 0.35);
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.75)) drop-shadow(0 0 18px rgba(0, 102, 255, 0.45));
 }
-.plano-preco span { font-size: 0.62em; letter-spacing: 0; }
+.plano-preco span { font-size: 1em; }
 
 .plano-divisor {
   width: 80%;
