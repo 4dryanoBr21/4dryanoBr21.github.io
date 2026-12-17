@@ -11,9 +11,12 @@
    Troque os valores abaixo pelos seus. Eles são aplicados
    automaticamente em todos os botões com data-contato="...".
    --------------------------------------------------------- */
+// WhatsApp: só números, com DDI 55 + DDD (usado nos botões e nos planos)
+const WHATSAPP = "5548991291396";
+
 const CONTATOS = {
   // WhatsApp: só números, com DDI 55 + DDD. Ex.: 5511999999999
-  whatsapp: "https://wa.me/5548991291396?text=" + encodeURIComponent("Olá! Vi seu portfólio e quero um orçamento de edição."),
+  whatsapp: "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Olá! Vi seu portfólio e quero um orçamento de edição."),
   // Telegram: seu @usuario sem o @
   telegram: "", // ex.: "https://t.me/seu_usuario" (vazio = botão escondido)
   // E-mail
@@ -173,6 +176,14 @@ function aplicarContatos() {
   });
 }
 
+/* Botões dos planos: abrem o WhatsApp já citando o plano escolhido */
+function aplicarPlanos() {
+  document.querySelectorAll("[data-plano]").forEach((el) => {
+    el.href = "https://wa.me/" + WHATSAPP + "?text=" +
+      encodeURIComponent(`Olá! Vi seu portfólio e quero o plano ${el.dataset.plano}.`);
+  });
+}
+
 /* Lista "Já editei para" com os clientes dos PROJETOS (sem repetir) */
 function listarClientes() {
   const nomes = [...new Set(
@@ -305,6 +316,7 @@ function posicionarFumaca() {
 
 document.addEventListener("DOMContentLoaded", () => {
   aplicarContatos();
+  aplicarPlanos();
   // Fumaça: posiciona agora e sempre que o layout mudar (filtros, imagens, redimensionar)
   let fumacaTimer;
   const agendarFumaca = () => { clearTimeout(fumacaTimer); fumacaTimer = setTimeout(posicionarFumaca, 120); };

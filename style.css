@@ -327,9 +327,134 @@ body { position: relative; }
   to   { opacity: 1; transform: none; }
 }
 
-/* ---------- Serviços ---------- */
-.service-card { transition: border-color 0.25s; }
-.service-card:hover { border-color: var(--ajc-blue); }
+/* ---------- Serviços: planos com moldura metálica ----------
+   Moldura prateada com cantos chanfrados (.plano), painel escuro com grade
+   azul (.plano-interno), título e preço em "metal escovado" e brilho no hover. */
+.planos .col { max-width: 420px; }
+.plano {
+  --corte: 22px;
+  --chanfro: polygon(var(--corte) 0, calc(100% - var(--corte)) 0, 100% var(--corte),
+                     100% calc(100% - var(--corte)), calc(100% - var(--corte)) 100%,
+                     var(--corte) 100%, 0 calc(100% - var(--corte)), 0 var(--corte));
+  position: relative;
+  height: 100%;
+  padding: 5px;                                   /* espessura da moldura */
+  clip-path: var(--chanfro);
+  background: linear-gradient(145deg, #F8FAFC 0%, #8A94A6 16%, #2B3240 32%, #CBD5E1 50%,
+                                      #3B4352 66%, #9AA4B5 84%, #F8FAFC 100%);
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+.planos .col:hover .plano {
+  transform: translateY(-6px);
+}
+.planos .col:hover { filter: drop-shadow(0 0 22px rgba(0, 102, 255, 0.45)); }
+.planos .col { transition: filter 0.35s ease; }
+
+/* Reflexo que atravessa o metal ao passar o mouse */
+.plano::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, rgba(248, 250, 252, 0.35) 50%, transparent 62%);
+  transform: translateX(-120%);
+  transition: transform 0.9s ease;
+}
+.planos .col:hover .plano::after { transform: translateX(120%); }
+
+.plano-interno {
+  --corte: 20px;
+  position: relative;
+  height: 100%;
+  min-height: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2.25rem 1.75rem 1.75rem;
+  clip-path: polygon(var(--corte) 0, calc(100% - var(--corte)) 0, 100% var(--corte),
+                     100% calc(100% - var(--corte)), calc(100% - var(--corte)) 100%,
+                     var(--corte) 100%, 0 calc(100% - var(--corte)), 0 var(--corte));
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(0, 102, 255, 0.22), transparent 70%),
+    radial-gradient(ellipse 60% 30% at 50% 100%, rgba(0, 102, 255, 0.12), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(0, 102, 255, 0.06) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(90deg, rgba(0, 102, 255, 0.06) 0 1px, transparent 1px 34px),
+    linear-gradient(165deg, #141B28 0%, #0A0A0C 55%, #0C1626 100%);
+}
+/* Linha fina interna, como o friso das molduras de referência */
+.plano-interno::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(203, 213, 225, 0.16);
+  pointer-events: none;
+}
+
+.plano-emblema { height: 18px; width: auto; opacity: 0.22; margin-bottom: 1.75rem; }
+
+/* Texto metálico: degradê prateado recortado no texto */
+.plano-nome,
+.plano-preco {
+  background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 42%, #7D8798 56%, #E2E8F0 78%, #F8FAFC 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.6));
+}
+.plano-nome {
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+.plano-preco {
+  font-size: clamp(2.6rem, 3.6vw, 3.3rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+.plano-preco span { font-size: 0.62em; letter-spacing: 0; }
+
+.plano-divisor {
+  width: 80%;
+  height: 1px;
+  margin: 1.5rem auto;
+  background: linear-gradient(90deg, transparent, #CBD5E1 25%, var(--ajc-blue) 50%, #CBD5E1 75%, transparent);
+  box-shadow: 0 0 10px rgba(0, 102, 255, 0.6);
+}
+
+.plano-itens {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.75rem;
+  text-align: left;
+  color: var(--ajc-gray);
+  display: grid;
+  gap: 0.7rem;
+}
+.plano-itens li { display: flex; align-items: center; gap: 0.7rem; }
+.plano-itens i {
+  flex-shrink: 0;
+  width: 1.9rem;
+  height: 1.9rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.45rem;
+  color: var(--ajc-white);
+  background: linear-gradient(145deg, rgba(0, 102, 255, 0.35), rgba(10, 37, 64, 0.8));
+  border: 1px solid rgba(203, 213, 225, 0.25);
+}
+.plano-itens small { color: #94A3B8; font-size: 0.75em; }
+
+.plano-btn { margin-top: auto; width: 100%; }
+@media (max-width: 991.98px) {
+  .plano-interno { min-height: 0; }
+  .plano-btn { margin-top: 0.25rem; }
+}
 
 .cta {
   background:
