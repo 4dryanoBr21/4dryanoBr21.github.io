@@ -435,6 +435,44 @@ body { position: relative; }
   color: #94A3B8;
 }
 .planos-nota { color: var(--ajc-gray); font-size: 0.95rem; }
+/* Plano em destaque ("Mais popular"): moldura prateada com azul, brilho
+   permanente e selo no topo. Para mudar o destaque, mova a classe
+   plano-col-destaque / plano-destaque e o selo para outro card no index.html. */
+.plano-col-destaque { position: relative; filter: drop-shadow(0 0 18px rgba(0, 102, 255, 0.5)); }
+.plano-destaque {
+  background: linear-gradient(145deg, #F8FAFC 0%, #4D94FF 18%, #0A2540 34%, #CBD5E1 50%,
+                                      #0A2540 66%, #4D94FF 82%, #F8FAFC 100%);
+}
+.plano-destaque .plano-interno {
+  background:
+    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(0, 102, 255, 0.4), transparent 70%),
+    radial-gradient(ellipse 60% 30% at 50% 100%, rgba(0, 102, 255, 0.2), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(0, 102, 255, 0.08) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(90deg, rgba(0, 102, 255, 0.08) 0 1px, transparent 1px 34px),
+    linear-gradient(165deg, #12233D 0%, #0A0A0C 55%, #0C1A30 100%);
+}
+.plano-destaque .plano-interno::before { border-color: rgba(77, 148, 255, 0.35); }
+.plano-selo {
+  position: absolute;
+  top: -0.8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  white-space: nowrap;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ajc-white);
+  background: linear-gradient(180deg, #2E80FF, #0066FF 55%, #0052CC);
+  border: 1px solid rgba(248, 250, 252, 0.55);
+  box-shadow: 0 4px 14px rgba(0, 102, 255, 0.55);
+}
+.planos .plano-col-destaque:hover .plano-selo { transform: translate(-50%, -6px); }
+.plano-selo { transition: transform 0.35s ease; }
+
 /* 4 planos lado a lado (telas largas): cards mais estreitos, preço proporcional */
 .planos .col { display: flex; }
 .planos .plano { width: 100%; }
